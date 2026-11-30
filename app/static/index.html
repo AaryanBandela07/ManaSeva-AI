@@ -1,0 +1,358 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>ManaSeva AI — Speak. Share. Get Help.</title>
+
+    <meta name="description"
+        content="ManaSeva AI helps citizens register and track civic complaints through voice in Telugu and English.">
+
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+
+<body>
+
+    <!-- Loading screen -->
+    <div id="pageLoader" class="page-loader">
+        <div class="loader-ring"></div>
+        <p>Preparing ManaSeva AI...</p>
+    </div>
+
+    <main class="app-container">
+
+        <canvas id="dotCanvas" aria-hidden="true"></canvas>
+
+        <div class="voice-interface">
+
+            <!-- Header -->
+            <header class="brand">
+                <div>
+                    <h1>ManaSeva <span>AI</span></h1>
+                    <p>Speak <span>•</span> Share <span>•</span> Get Help</p>
+                </div>
+
+                <nav class="main-navigation" aria-label="Main navigation">
+                    <button type="button" id="homeNav">Home</button>
+                    <button type="button" id="trackNav">Track Complaint</button>
+                </nav>
+            </header>
+
+            <!-- SCREEN 1: VOICE ASSISTANT -->
+            <section id="homeSection">
+
+                <div class="welcome-section">
+                    <p class="eyebrow">YOUR CIVIC ASSISTANT</p>
+                    <h2>How can we help you today?</h2>
+                    <p>Tell us about your civic problem. We're listening.</p>
+                </div>
+
+                <!-- Voice interface -->
+                <div class="voice-section">
+
+                    <button
+                        id="micButton"
+                        class="mic-button"
+                        type="button"
+                        aria-label="Start voice input"
+                    >
+                        <span class="mic-icon">🎙</span>
+                    </button>
+
+                    <h2 id="voiceStatus">Ready to listen</h2>
+
+                    <p id="voiceHint">
+                        Tap the microphone to speak
+                    </p>
+
+                    <!-- Animated waveform -->
+                    <div
+                        id="waveform"
+                        class="waveform"
+                        aria-hidden="true"
+                    >
+                        <span></span><span></span><span></span>
+                        <span></span><span></span><span></span>
+                        <span></span><span></span><span></span>
+                        <span></span><span></span><span></span>
+                        <span></span><span></span><span></span>
+                        <span></span><span></span><span></span>
+                        <span></span><span></span><span></span>
+                    </div>
+
+                </div>
+
+                <!-- Language -->
+                <div class="language-section">
+                    <label for="languageSelect">Choose language</label>
+
+                    <select id="languageSelect">
+                        <option value="te-IN">తెలుగు (Telugu)</option>
+                        <option value="en-IN">English</option>
+                    </select>
+                </div>
+
+                <!-- Speech transcript -->
+                <section
+                    class="transcript-section"
+                    id="transcriptSection"
+                    hidden
+                >
+                    <label for="complaintText">Your complaint</label>
+
+                    <textarea
+                        id="complaintText"
+                        placeholder="Your spoken words will appear here..."
+                        rows="4"
+                    ></textarea>
+
+                    <button id="analyzeButton" type="button">
+                        Continue
+                    </button>
+                </section>
+
+                <!-- SCREEN 2: CONVERSATION -->
+                <section id="conversationSection" hidden>
+                    <div class="section-heading">
+                        <p class="eyebrow">STEP 2</p>
+                        <h2>Let's understand your problem</h2>
+                    </div>
+
+                    <div
+                        id="conversationMessages"
+                        class="conversation-messages"
+                        aria-live="polite"
+                    ></div>
+
+                    <div id="conversationActions"></div>
+                </section>
+
+                <!-- Complaint details -->
+                <section id="detailsSection" hidden>
+
+                    <div class="section-heading">
+                        <p class="eyebrow">COMPLAINT DETAILS</p>
+                        <h2>Tell us a little more</h2>
+                        <p>Check the details and fill in what's missing.</p>
+                    </div>
+
+                    <label for="name">Your name</label>
+                    <input
+                        id="name"
+                        type="text"
+                        placeholder="Enter your name"
+                        autocomplete="name"
+                    >
+
+                    <label for="category">Complaint category</label>
+                    <select id="category">
+                        <option value="">Select category</option>
+                        <option>Water Supply</option>
+                        <option>Electricity</option>
+                        <option>Roads</option>
+                        <option>Garbage and Sanitation</option>
+                        <option>Drainage</option>
+                        <option>Streetlights</option>
+                        <option>Pension</option>
+                        <option>Ration Card</option>
+                        <option>Other</option>
+                    </select>
+
+
+<div class="address-section">
+
+    <h3>Problem Location / Full Address</h3>
+    <p>Enter the address where the civic problem is happening.</p>
+
+    <label for="addressHouse">House Number (Optional)</label>
+    <input
+        id="addressHouse"
+        type="text"
+        placeholder="Example: 12-4"
+    >
+
+    <label for="addressStreet">Street / Road Name</label>
+    <input
+        id="addressStreet"
+        type="text"
+        placeholder="Example: Gandhi Road"
+    >
+
+    <label for="location">Village / Town / Area</label>
+    <input
+        id="location"
+        type="text"
+        placeholder="Example: Tenali"
+    >
+
+    <label for="addressMandal">Mandal (Optional)</label>
+    <input
+        id="addressMandal"
+        type="text"
+        placeholder="Enter mandal name"
+    >
+
+    <label for="addressDistrict">District (Optional)</label>
+    <input
+        id="addressDistrict"
+        type="text"
+        placeholder="Enter district name"
+    >
+
+    <label for="addressPincode">PIN Code *</label>
+    <input
+        id="addressPincode"
+        type="text"
+        inputmode="numeric"
+        maxlength="6"
+        pattern="[0-9]{6}"
+        placeholder="Enter 6-digit PIN code"
+        required
+    >
+
+</div>
+
+
+                    <label for="duration">
+                        How long has this problem existed?
+                    </label>
+                    <input
+                        id="duration"
+                        type="text"
+                        placeholder="Example: 3 days"
+                    >
+
+                    <button id="reviewButton" type="button">
+                        Review Complaint
+                    </button>
+
+                </section>
+
+                <!-- SCREEN 3: REVIEW -->
+                <section id="reviewSection" hidden>
+
+                    <div class="section-heading">
+                        <p class="eyebrow">FINAL CHECK</p>
+                        <h2>Review your complaint</h2>
+                        <p>Please verify everything before confirming.</p>
+                    </div>
+
+                    <div class="review-card">
+
+                        <div class="review-row">
+                            <span>Your name</span>
+                            <strong id="reviewName"></strong>
+                        </div>
+
+                        <div class="review-row">
+                            <span>Category</span>
+                            <strong id="reviewCategory"></strong>
+                        </div>
+                    <div class="review-row">
+                            <span>Description</span>
+                            <textarea id="reviewDescription" rows="4"></textarea>
+                    </div>
+                        <div class="review-row">
+                            <span>Location</span>
+                            <strong id="reviewLocation"></strong>
+                        </div>
+
+                        <div class="review-row">
+                            <span>Duration</span>
+                            <strong id="reviewDuration"></strong>
+                        </div>
+
+                    </div>
+
+                    <p class="demo-notice">
+                        This is a prototype. Confirming saves your complaint
+                        locally and generates a demo tracking ID. It does not
+                        submit the complaint to a government department.
+                    </p>
+
+                    <button id="registerButton" type="button">
+                        Confirm and Register
+                    </button>
+
+                    <button id="editComplaintButton" type="button">
+                        Go Back and Edit
+                    </button>
+
+                </section>
+
+                <!-- SCREEN 4: SUCCESS -->
+                <section id="successSection" hidden>
+
+                    <div class="success-mark">✓</div>
+
+                    <p class="eyebrow">REGISTRATION COMPLETE</p>
+
+                    <h2>Complaint Registered!</h2>
+
+                    <p>Your demo tracking ID is:</p>
+
+                    <strong id="trackingId"></strong>
+
+                    <p class="demo-notice">
+                        Your complaint has been saved in the ManaSeva AI
+                        prototype. No government department has received it.
+                    </p>
+
+                    <button id="newComplaintButton" type="button">
+                        Register Another Complaint
+                    </button>
+
+                </section>
+
+            </section>
+
+            <!-- TRACKING SECTION -->
+            <section id="trackingSection" hidden>
+
+                <div class="section-heading">
+                    <p class="eyebrow">COMPLAINT STATUS</p>
+                    <h2>Track your complaint</h2>
+                    <p>Enter your ManaSeva AI tracking ID below.</p>
+                </div>
+
+                <label for="trackingInput">Tracking ID</label>
+
+                <input
+                    id="trackingInput"
+                    type="text"
+                    placeholder="Example: MS-1234ABCD"
+                >
+
+                <button id="lookupButton" type="button">
+                    Find Complaint
+                </button>
+
+                <div
+                    id="trackingResult"
+                    class="tracking-result"
+                    hidden
+                    aria-live="polite"
+                ></div>
+
+            </section>
+
+            <!-- Guidance -->
+            <div class="help-message">
+                <span>ⓘ</span>
+                Speak naturally in Telugu or English.
+            </div>
+
+            <footer>
+                ManaSeva AI · Your Voice, Your Problem, Our Assistance.
+                <p>Prototype demonstration · Not an official government service</p>
+            </footer>
+
+        </div>
+    </main>
+
+    <script src="/static/script.js"></script>
+
+</body>
+</html>
