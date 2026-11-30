@@ -54,7 +54,7 @@ Windows PowerShell:
 
 .\venv\Scripts\Activate.ps1
 
-### 4.Install dependencies. 
+### 4. Install dependencies. 
 
 pip install -r requirements.txt
 
